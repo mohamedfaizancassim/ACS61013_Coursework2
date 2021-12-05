@@ -15,6 +15,11 @@ class ElectroMagnet
         digitalWrite(elecMagnetPin,LOW); 
     }
 
+    ~ElectroMagnet()
+    {
+      
+    }
+
     void TurnOn()
     {
       digitalWrite(elecMagnetPin,HIGH); 

@@ -4,8 +4,11 @@
 //Authors: Mohamed Faizan Cassim, Sami  
 //
 #include "ElectroMagnet.h"
+#include "Wheels.h"
 
- ElectroMagnet em1(1);
+ElectroMagnet em1(1);
+Wheels whls(8,9);
+
 
 void setup()
 {

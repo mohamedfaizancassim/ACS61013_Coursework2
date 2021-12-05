@@ -8,7 +8,7 @@ Common Files : Wheels Control, Arm Control
 */
 
 
-oid setup()
+void setup()
 {
   
 }
