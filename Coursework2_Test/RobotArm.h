@@ -6,14 +6,20 @@ class RobotArm
   int armPin = 0; // this value check in the test
   Servo arm;
   public:
-  RobotArm(Servo arm)
+  RobotArm(int pin)
   {
-   this->arm=arm;
+    //this->arm=arm;
+    this->armPin=pin;
+    
+  }
+
+  void Attach()
+  {
+    arm.attach(armPin);
   }
   void GoDown(int angle)
-  {
+  { 
     arm.write(angle);
-    
    }
   void GoUp(int angle){
     arm.write(angle); 

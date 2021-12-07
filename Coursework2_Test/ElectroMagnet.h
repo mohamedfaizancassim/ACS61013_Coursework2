@@ -8,6 +8,8 @@ class ElectroMagnet
   public:
     ElectroMagnet(int pin)
     {
+        this->elecMagnetPin=pin;
+        pinMode(elecMagnetPin,OUTPUT);
         digitalWrite(elecMagnetPin,LOW); 
     }
 
