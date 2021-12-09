@@ -7,6 +7,7 @@
 #include "RobotArm.h"
 #include "Wheels.h"
 
+#define ROBOT_ARM_DOWN 53
 
 //Pin Definitions
 
@@ -18,9 +19,9 @@ int readingPot=0;
 
 
 
-ElectroMagnet em1(2);
-Wheels whls(2,3);
-RobotArm rbtArm(5);
+ElectroMagnet elecMagnet(5);
+Wheels whls(3,4);
+RobotArm rbtArm(7);
 
 void setup()
 {
@@ -52,9 +53,42 @@ void loop()
   em1.TurnOff();
   delay(1000);*/
 
-whls.RotateLeft(50,900);
+/*whls.RotateLeft(50,900);
 delay(2000);
 whls.RotateRight(50,900);
-  delay(500);
+  delay(500);*/
+
+ //Robot Arm
+ rbtArm.GoDown(ROBOT_ARM_DOWN);
+ delay(1000);
+ elecMagnet.TurnOn();
+ delay(1000);
+ for(int i=ROBOT_ARM_DOWN;i>=0;i--)
+ {
+    rbtArm.GoDown(i);
+    delay(20);
+ }
+ 
+ delay(1000);
+
+ //Moving Forward 1m
+ whls.MoveForward(20);
+ delay(2000);
+ whls.Stop();
+
+ //Robot Arm
+ rbtArm.GoDown(ROBOT_ARM_DOWN);
+ delay(1000);
+ elecMagnet.TurnOff();
+ delay(1000);
+ rbtArm.GoDown(0);
+ 
+ while(1)
+ {
+  whls.Stop();
+ }
+ }
+ 
+ 
+ 
    
-}

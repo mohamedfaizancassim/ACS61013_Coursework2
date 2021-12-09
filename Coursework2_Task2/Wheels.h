@@ -24,6 +24,10 @@ class Wheels
     {
       servRightWheel.attach(rightWheelPin);
       servLeftWheel.attach(leftWheelPin);
+       
+      //Stop the robot right after attach
+      servRightWheel.write(90);
+      servLeftWheel.write(90);
     }
     //The input speed can be a value between 0-100
     void MoveForward(int speed)
