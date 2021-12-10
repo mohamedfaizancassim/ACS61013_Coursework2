@@ -12,7 +12,7 @@ In this task the robot is expected to carry a 2cm x 2cm box and drop it  metres 
 #include "Wheels.h"
 
 #define ROBOT_ARM_DOWN 53
-#define MOVE_FORWARD_DELAY 6000
+#define MOVE_FORWARD_DELAY 8550
 
 //Declaring Objects
 ElectroMagnet elecMagnet(5);
@@ -24,6 +24,7 @@ void setup()
   Serial.begin(9600);
   rbtArm.Attach();
   whls.Attach();
+
 }
 
 void loop()
@@ -43,11 +44,16 @@ void loop()
 
  //Moving Forward 1m
  whls.MoveForward(20);
- delay(2000);
+ delay(MOVE_FORWARD_DELAY);
  whls.Stop();
 
  //Robot Arm
- rbtArm.GoDown(ROBOT_ARM_DOWN);
+ for(int i=0;i<ROBOT_ARM_DOWN;i++)
+ {
+    rbtArm.GoDown(i);
+    delay(20);
+ }
+
  delay(1000);
  elecMagnet.TurnOff();
  delay(1000);

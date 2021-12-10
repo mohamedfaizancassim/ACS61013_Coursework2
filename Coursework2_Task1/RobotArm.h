@@ -16,6 +16,7 @@ class RobotArm
   void Attach()
   {
     arm.attach(armPin);
+    this->GoUp(0);
   }
   void GoDown(int angle)
   { 
